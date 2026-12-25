@@ -24,7 +24,7 @@ Prefer to open the pull request yourself? Add `ornaments/<your-username>.json`, 
 }
 ```
 
-Up to 60 characters, with no links, @mentions or line breaks. To change your note, open a PR that edits your file. You keep the same gift. To take it down, delete the file. This also works if someone else used your username.
+Up to 60 characters, with no links, @mentions or line breaks. To change your note, open a PR that edits your file. You keep the same gift. To take it down, delete the file. This also works if someone else used your username. Pull requests from forks wait for a maintainer.
 
 ## Run your own
 
@@ -74,9 +74,11 @@ A few things follow from that:
 - **Retries are safe.** The worker finds the pull request that's already open. The bot looks for your gift before making one. If a merge fails, the gift waits, and re-running the job finishes it.
 - **Pictures are permanent.** The tree shows the stored PNG. The seed redraws the same gift as long as `VERSION` in `site/gift.js` hasn't changed.
 
-If something is wrong with a note, the bot says so on the PR and checks again when you push a fix. Notes that match `config/blocklist.txt` get a `needs-review` label and wait for a maintainer to merge them. The bot ignores PRs that only change code.
+If something is wrong with a note, the bot says so on the PR and checks again when it's run again. Notes that match `config/blocklist.txt` get a `needs-review` label and wait for a maintainer to merge them. The bot ignores PRs that only change code.
 
-To stop taking gifts, delete the `SUBMIT_URL` variable and run **Light up the tree** again. To stop pull requests made by hand too, disable the `Hang ornament` workflow.
+**Pull requests from forks** don't get write access on GitHub, so the bot can't run on them by itself. Look at the change, then go to **Actions → Hang ornament → Run workflow** and enter the pull request's number.
+
+To stop taking gifts, delete the `SUBMIT_URL` variable and run **Light up the tree** again.
 
 > Before you edit `automerge.yml`: it has write access, so never let it check out or run code from a PR.
 

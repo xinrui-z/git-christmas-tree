@@ -1,10 +1,16 @@
 name: Hang ornament
 
-# pull_request_target has write access and reads fork PRs. That is safe here only because
-# this job checks out the base branch and never runs or installs anything from the PR.
+# The page's pull requests come from gift/ branches inside this repository, which only the worker and
+# maintainers can create, so they run on their own. A pull request from a fork gets no write access:
+# look at it, then start this by hand with its number. Either way, only code from the default branch runs.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      number:
+        description: Pull request number
+        required: true
 
 permissions:
   contents: write
@@ -12,10 +18,11 @@ permissions:
   issues: write
   actions: write
 
-concurrency: ornament-${{ github.event.pull_request.number }}
+concurrency: ornament-${{ github.event.pull_request.number || inputs.number }}
 
 jobs:
   check-and-merge:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'gift/'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -26,4 +33,4 @@ jobs:
       - run: node scripts/automerge.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.number }}

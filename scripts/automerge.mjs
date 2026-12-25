@@ -62,7 +62,7 @@ const TEXT = {
   merge: "It's going up on the tree now. Merry Christmas!",
   removed: 'Taken down.',
   hold: 'A maintainer needs to look at this one before it goes up.',
-  reject: (errors) => `Something needs fixing. Push to this same branch, no need for a new PR.\n\n${errors.map((e) => `- ${e}`).join('\n')}`,
+  reject: (errors) => `Something needs fixing. Push to this same branch, no need for a new PR. A maintainer will run the check again.\n\n${errors.map((e) => `- ${e}`).join('\n')}`,
 };
 
 /** `give(user, number)` returns the person's gift. It only runs once their pull request exists and passes the checks. */
