@@ -1,0 +1,14 @@
+name = "christmas-tree"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+REPO = "xinrui-z/git-christmas-tree"
+BRANCH = "main"
+ORIGIN = "https://xinrui-z.github.io" # where the page is, with no path and no slash at the end
+
+# Five tries a minute from one address.
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1225"
+simple = { limit = 5, period = 60 }

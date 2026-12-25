@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas from Xinrui</title>
+<meta name="description" content="Leave a note, get a gift nobody else has, and hang it on the tree.">
+<meta property="og:title" content="Merry Christmas from Xinrui">
+<meta property="og:description" content="Leave a note, get a gift nobody else has, and hang it on the tree.">
+<link rel="author" href="https://xinrui-z.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'><path d='M4 0h1v1h1v2h1v2h1v2H5v2H4V7H1V5h1V3h1V1h1z' fill='%2323804f'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<h1 id="title" aria-label="Merry Christmas"></h1>
+<svg id="scene" role="group" aria-label="Christmas tree"></svg>
+
+<div id="read" class="tag" role="status" hidden>
+  <header><img id="face" alt=""><a id="who" target="_blank" rel="noopener"></a><button id="link" type="button">Copy link</button></header>
+  <div class="gift"><img id="pic" alt="" width="56" height="64"><p id="wish"></p></div>
+  <footer><span id="what"></span><a id="pull" target="_blank" rel="noopener"></a></footer>
+</div>
+
+<form id="write" class="tag dock" novalidate hidden>
+  <header><i></i><button id="cancel" type="button" aria-label="Close">✕</button></header>
+  <textarea id="message" rows="3" placeholder="Leave a Christmas note" aria-label="Your Christmas note"></textarea>
+  <label><span>@</span><input id="user" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="GitHub username" aria-label="GitHub username"></label>
+  <p id="note" role="alert"></p>
+  <button id="send" class="big">Submit</button>
+</form>
+
+<div id="wait" class="tag dock" role="status" hidden>
+  <header><i></i><button type="button" class="close" aria-label="Close">✕</button></header>
+  <p id="state"></p>
+  <footer id="trouble"><a id="look" target="_blank" rel="noopener">Take a look</a><button id="over" type="button">Start over</button></footer>
+</div>
+
+<div id="mygift" class="tag dock" role="status" hidden>
+  <header><i></i><button type="button" class="close" aria-label="Close">✕</button></header>
+  <p id="cheer">Your gift is here!</p>
+  <img id="big" alt="" width="168" height="192">
+  <h2 id="name"></h2>
+  <p id="where"></p>
+  <footer><a id="mypull" target="_blank" rel="noopener">Pull request</a><a id="save" download>Save PNG</a></footer>
+</div>
+<noscript>This tree needs JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
