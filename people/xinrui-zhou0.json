@@ -1,0 +1,23 @@
+{
+  "id": 2,
+  "user": "xinrui-zhou0",
+  "seed": "b56d86d56a9ec1a3",
+  "version": 1,
+  "name": "Stripy Controller",
+  "rarity": "common",
+  "traits": {
+    "kind": "gamepad",
+    "rarity": "common",
+    "palette": "sprout",
+    "theme": null,
+    "pattern": "stripes",
+    "hat": null,
+    "neck": null,
+    "glasses": null,
+    "eyes": null,
+    "mouth": null,
+    "blush": false,
+    "shape": "001"
+  },
+  "given": "2026-12-25T16:22:05.713Z"
+}
