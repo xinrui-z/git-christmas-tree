@@ -58,12 +58,17 @@ h1 { position: fixed; transform: translateX(-50%); margin: 0; line-height: 0; po
 .gift { display: flex; align-items: flex-start; gap: 10px; padding: 8px; }
 #pic { flex: none; }
 #wish { margin: 0; min-width: 0; padding-top: 4px; font-size: 18px; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+/* Long notes: a preview on hover, all of it to scroll through after a click. */
+#wish { max-height: min(312px, 45vh); overflow-y: auto; overscroll-behavior: contain; }
+#read:not(.pinned) #wish { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
+#read.long { width: min(368px, calc(100vw - 16px)); }
 #read:not(.pinned) { pointer-events: none; }
 #read:not(.pinned) #link, #read:not(.pinned) #pull { display: none; }
 textarea, input { display: block; width: 100%; border: 0; padding: 8px; background: none; color: inherit; font: inherit; font-size: 18px; resize: none; outline: none; user-select: text; -webkit-user-select: text; }
 ::placeholder { color: var(--muted); opacity: 1; }
 label { display: flex; align-items: center; border-top: 2px dashed var(--ink); }
 label span { padding-left: 8px; } label input { padding-left: 3px; }
+#message { field-sizing: content; min-height: 90px; max-height: 212px; overflow-y: auto; }
 textarea:focus-visible, label:focus-within { background: #eef5f0; }
 #note { margin: 0; padding: 6px 8px; border-top: 2px dashed var(--ink); color: var(--deep); font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
 #note:empty { display: none; }
@@ -80,7 +85,7 @@ textarea:disabled, input:disabled { opacity: .55; } .big:disabled { cursor: wait
 @keyframes arrive { 0% { transform: translateY(24px) scale(.4); } 60% { transform: translateY(-8px); } 80% { transform: translateY(3px); } 100% { transform: none; } }
 .tag :is(a, button):focus-visible { outline: 2px solid var(--red); }
 body.stacked .dock { left: 12px !important; right: 12px; top: 12px !important; width: auto; max-width: 420px; margin: 0 auto; }
-@media (max-width: 600px) { #big { width: 112px; height: 128px; } #message { height: 58px; } }
+@media (max-width: 600px) { #big { width: 112px; height: 128px; } #message { min-height: 58px; max-height: 138px; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::after { animation: none !important; transition: none !important; }
 }

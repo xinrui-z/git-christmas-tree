@@ -26,6 +26,15 @@ test('one request from the page ends with a gift on the tree', async (t) => {
   assert.equal((await gh.send('alice')).status, 409, 'one gift each');
 });
 
+test('a very long note arrives whole, quickly', async (t) => {
+  const gh = await hub(t);
+  for (const [user, message] of [['long', '圣诞快乐 🎄 "hi" \\ '.repeat(600).trim()], ['emoji', '🎄'.repeat(10000)], ['dashes', 'a-'.repeat(5000)]]) {
+    const start = performance.now(), body = JSON.stringify({ user, message }); assert.ok(body.length <= 50000, `${user} ${body.length}`);
+    const r = await handle(post(body), ENV, gh.api); assert.equal(r.status, 200, await r.text()); assert.ok(performance.now() - start < 500);
+    await gh.idle(); assert.equal((await gh.data()).find((o) => o.user === user).message, message);
+  }
+});
+
 test('sending twice, or five times at once, opens one pull request', async (t) => {
   const gh = await hub(t, { bot: 150 });
   const all = await Promise.all(Array.from({ length: 5 }, (_, i) => gh.send('bob', `Try ${i}`)));
@@ -57,7 +66,7 @@ test('turned down stays turned down, taken down can come back with the same gift
 
 test('bad input never reaches GitHub, and made-up accounts are refused', async (t) => {
   const gh = await hub(t), quiet = () => assert.fail('asked GitHub');
-  for (const [user, message] of [['a', ''], ['a', 'x'.repeat(61)], ['a', 'evil.com'], ['../x', 'hi'], ['', 'hi'], [{}, 'hi'], ['a', ['hi']]]) assert.equal((await submit({ user, message }, ENV, quiet)).status, 400, JSON.stringify([user, message]));
+  for (const [user, message] of [['a', ''], ['a', 'x'.repeat(10001)], ['a', 'evil.com'], ['../x', 'hi'], ['', 'hi'], [{}, 'hi'], ['a', ['hi']]]) assert.equal((await submit({ user, message }, ENV, quiet)).status, 400, JSON.stringify([user, message]));
   assert.equal((await submit(null, ENV, quiet)).status, 400);
   assert.equal((await gh.send('nobody-1')).status, 400); assert.equal(gh.pulls.length, 0);
 });
@@ -67,7 +76,7 @@ test('the door: other sites, junk, floods and outages', async () => {
   assert.equal((await handle(post(null, { method: 'OPTIONS' }), ENV, quiet)).status, 204);
   assert.equal((await handle(post(null, { method: 'GET' }), ENV, quiet)).status, 405);
   assert.equal((await handle(post(good, { origin: 'https://other.example' }), ENV, quiet)).status, 403);
-  for (const junk of ['{', 'x'.repeat(3000)]) assert.equal((await handle(post(junk), ENV, quiet)).status, 400);
+  for (const junk of ['{', 'x'.repeat(60000)]) assert.equal((await handle(post(junk), ENV, quiet)).status, 400);
   assert.equal((await handle(post(good), { ...ENV, LIMIT: { limit: async () => ({ success: false }) } }, quiet)).status, 429);
   const { error } = console; console.error = () => {};
   try { for (const s of [403, 500]) { const r = await handle(post(good), ENV, down(s)); assert.equal(r.status, 503); assert.equal(r.headers.get('access-control-allow-origin'), ENV.ORIGIN); assert.ok((await r.json()).error); } } finally { console.error = error; }

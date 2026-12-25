@@ -1,4 +1,4 @@
-import { MAX_MESSAGE, USERNAME, checkOrnament } from './rules.js';
+import { USERNAME, checkOrnament } from './rules.js';
 import { treeFor, half } from './tree.js';
 import { paintTree, paintLights, paintGround, paintGift, paintSanta, lettering } from './art.js';
 
@@ -133,11 +133,11 @@ $('cancel').onclick = () => { if (!sending) show(null); };
 $('over').onclick = () => { remember(null); drawMine(); show(null); openPresent(); };
 
 // ---------- Submit ----------
-$('write').addEventListener('input', () => { if ($('note').textContent) { $('note').textContent = ''; layout(); } });
+$('write').addEventListener('input', () => { $('note').textContent = ''; layout(); }); // the window grows with the note
 let sending = false;
 $('write').addEventListener('submit', async (e) => {
   e.preventDefault(); if (sending) return;
-  const user = $('user').value.trim().replace(/^@/, '').toLowerCase(), message = $('message').value.trim();
+  const user = $('user').value.trim().replace(/^@/, '').toLowerCase(), message = $('message').value.replace(/\s+/g, ' ').trim(); // pasted line breaks become spaces
   const say = (text) => { $('note').textContent = text; layout(); };
   const problem = checkOrnament({ message })[0] ?? (!USERNAME.test(user) ? "That username doesn't look right" : data.submit ? '' : "The tree isn't taking gifts yet");
   if (problem) return say(problem);
@@ -156,7 +156,6 @@ $('write').addEventListener('submit', async (e) => {
   $('write').reset(); waiting(); drawMine(); tries = 0; plan();
 });
 $('message').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('user').focus(); } });
-$('message').maxLength = MAX_MESSAGE * 2; // counted in characters by checkOrnament; this only stops runaway pastes
 
 // ---------- Following your pull request ----------
 // Without signing in, GitHub allows 60 questions an hour, so ask often at first and only while someone is looking.
@@ -265,14 +264,14 @@ function read(el, pin) {
   reading = el; pinned = pin; el.classList.add('on');
   $('who').textContent = o.user; $('who').href = `https://github.com/${o.user}`;
   $('face').hidden = Boolean(data.demo || data.api); if (!$('face').hidden) $('face').src = `https://github.com/${o.user}.png?size=40`;
-  $('pic').src = picture(o.gift); $('wish').textContent = o.message; $('what').textContent = title(o.gift);
+  $('pic').src = picture(o.gift); $('wish').textContent = o.message; $('read').classList.toggle('long', o.message.length > 160); $('what').textContent = title(o.gift);
   $('pull').hidden = Boolean(data.demo); $('pull').href = `${web()}/pull/${o.gift.id}`; $('pull').textContent = 'Pull request';
   $('link').hidden = o === me; $('link').textContent = 'Copy link';
   $('link').onclick = async () => {
     const url = new URL(location.pathname, location.origin); url.searchParams.set('u', o.user);
     try { await navigator.clipboard.writeText(url); $('link').textContent = 'Copied'; } catch { prompt('Copy link', url); }
   };
-  $('read').classList.toggle('pinned', pin); $('read').hidden = false;
+  $('read').classList.toggle('pinned', pin); $('read').hidden = false; $('wish').scrollTop = 0;
   beside($('read'), o === me ? next() : tree.spots[el.dataset.k]);
 }
 function closeRead() { reading?.classList.remove('on'); reading = null; pinned = false; $('read').hidden = true; }

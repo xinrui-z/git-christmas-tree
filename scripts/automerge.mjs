@@ -6,7 +6,7 @@ import { checkOrnament, USERNAME } from '../site/rules.js';
 import { BRANCH, claim } from './gifts.mjs';
 
 const MARK = '<!-- tree-bot -->';
-const MAX_BYTES = 1024;
+const MAX_BYTES = 100000; // the longest note, with room for emoji and escapes
 
 /**
  * Who a pull request is for. The page's own (see worker/) come from a gift/<username> branch inside this

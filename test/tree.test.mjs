@@ -49,7 +49,7 @@ const refused = {
   'an extra file': { files: [{ filename: 'ornaments/alice.json', status: 'added', sha: 'B' }, { filename: '.github/workflows/x.yml', status: 'added', sha: 'C' }] },
   'a rename': { files: [{ filename: 'ornaments/alice.json', status: 'renamed', sha: 'B' }] },
   'broken JSON': { content: '{' },
-  'a huge file': { content: JSON.stringify({ ...good, message: 'x'.repeat(2000) }) },
+  'a huge file': { content: JSON.stringify({ ...good, message: 'x'.repeat(200000) }) },
 };
 for (const [name, options] of Object.entries(refused)) {
   test(`refuses ${name}`, async () => {
@@ -103,11 +103,11 @@ test('updates its earlier comment instead of adding another', async () => {
 test('ornament rules', () => {
   assert.deepEqual(checkOrnament(good), []);
   for (const bad of [null, [], {}, { ...good, type: 'duck' }, { ...good, seed: '1' }, { ...good, extra: 1 },
-    { ...good, message: ' ' }, { ...good, message: 'x'.repeat(61) }, { ...good, message: 'see evil.com' },
+    { ...good, message: ' ' }, { ...good, message: 'x'.repeat(10001) }, { ...good, message: 'see evil.com' },
     { ...good, message: 'hi @all' }, { ...good, message: 'a\nb' }, { ...good, message: 'a\u202eb' }]) {
     assert.notEqual(checkOrnament(bad).length, 0, JSON.stringify(bad));
   }
-  assert.deepEqual(checkOrnament({ ...good, message: 'x'.repeat(60) }), []);
+  assert.deepEqual(checkOrnament({ ...good, message: '🎄'.repeat(10000) }), []);
 });
 
 test('blocklist ignores comments and blanks', () => {

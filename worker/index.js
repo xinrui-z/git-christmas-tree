@@ -13,7 +13,7 @@ const github = (env) => async (method, path, body) => {
   if (!res.ok) throw Object.assign(new Error(`${method} ${path}: ${res.status}`), { status: res.status });
   return res.status === 204 ? null : res.json();
 };
-const base64 = (text) => btoa(String.fromCharCode(...new TextEncoder().encode(text)));
+const base64 = (text) => { let s = ''; for (const b of new TextEncoder().encode(text)) s += String.fromCharCode(b); return btoa(s); };
 const no = (status, error) => ({ status, body: { error } });
 
 /**
@@ -59,7 +59,7 @@ export async function handle(request, env, api = github(env)) {
   if (env.LIMIT && !(await env.LIMIT.limit({ key: request.headers.get('cf-connecting-ip') ?? 'unknown' })).success) return reply(no(429, 'Too many tries. Wait a minute.'));
   try {
     const text = await request.text(); let input;
-    try { if (text.length > 2048) throw 0; input = JSON.parse(text); } catch { return reply(no(400, "That didn't come through right")); }
+    try { if (text.length > 50000) throw 0; input = JSON.parse(text); } catch { return reply(no(400, "That didn't come through right")); }
     return reply(await submit(input, env, api));
   } catch (e) {
     console.error(e.message);

@@ -24,7 +24,7 @@ Prefer to open the pull request yourself? Add `ornaments/<your-username>.json`, 
 }
 ```
 
-Up to 60 characters, with no links, @mentions or line breaks. To change your note, open a PR that edits your file. You keep the same gift. To take it down, delete the file. This also works if someone else used your username. Pull requests from forks wait for a maintainer.
+Write as much as you like, with no links, @mentions or line breaks. To change your note, open a PR that edits your file. You keep the same gift. To take it down, delete the file. This also works if someone else used your username. Pull requests from forks wait for a maintainer.
 
 ## Run your own
 
